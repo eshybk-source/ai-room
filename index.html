@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d20">
+  <title>AI 자료실</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <h1>AI 자료실</h1>
+    <nav>
+      <button data-tab="slides" class="active">📊 슬라이드</button>
+      <button data-tab="files">📁 ai 폴더</button>
+    </nav>
+    <p class="hint">Google Drive 연동</p>
+  </aside>
+
+  <main>
+    <section id="slides" class="tab active">
+      <header>
+        <h2>양자 중첩과 양자컴퓨터</h2>
+        <div class="actions">
+          <a class="btn primary" data-link="present">발표 모드</a>
+          <a class="btn" data-link="view">슬라이드에서 열기</a>
+          <a class="btn" data-link="pdf">PDF 받기</a>
+        </div>
+      </header>
+      <div class="chips">
+        <button class="chip active" data-slide="1">표지</button>
+        <button class="chip" data-slide="2">양자 중첩</button>
+        <button class="chip" data-slide="7">양자컴퓨터</button>
+      </div>
+      <div class="frame"><iframe id="player" title="양자 중첩 슬라이드" allowfullscreen></iframe></div>
+      <div class="pager">
+        <button id="prev" class="btn">◀ 이전</button>
+        <span id="page" aria-live="polite"></span>
+        <button id="next" class="btn">다음 ▶</button>
+      </div>
+    </section>
+
+    <section id="files" class="tab">
+      <header>
+        <h2>ai 폴더</h2>
+        <div class="actions">
+          <button id="add" class="btn primary">＋ 파일 넣기</button>
+          <a class="btn" data-link="folder">Drive에서 열기</a>
+          <input id="picker" type="file" multiple hidden>
+        </div>
+      </header>
+      <input id="search" type="search" placeholder="파일 이름 검색">
+      <p id="notice" role="status"></p>
+      <p id="status" class="hint"></p>
+      <ul id="list"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
